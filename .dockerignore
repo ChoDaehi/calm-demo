@@ -1,0 +1,32 @@
+# Git
+.git
+.gitignore
+
+# Python
+__pycache__
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv
+venv/
+ENV/
+
+# IDE
+.idea
+.vscode
+*.swp
+*.swo
+
+# Models (will be downloaded or mounted)
+checkpoints/
+
+# Training data and scripts
+train/
+data/
+
+# Misc
+*.md
+*.png
+LICENSE
+.claude/

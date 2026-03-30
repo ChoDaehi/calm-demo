@@ -1,0 +1,22 @@
+services:
+  calm-demo:
+    build: .
+    image: calm-demo:latest
+    container_name: calm-demo
+    ports:
+      - "7860:7860"
+    volumes:
+      # Persist downloaded models
+      - calm-models:/app/checkpoints
+    # GPU support (comment out for CPU-only)
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    restart: unless-stopped
+
+volumes:
+  calm-models:

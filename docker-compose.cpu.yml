@@ -1,0 +1,16 @@
+# CPU-only version (no GPU required)
+services:
+  calm-demo:
+    build: .
+    image: calm-demo:latest
+    container_name: calm-demo
+    ports:
+      - "7860:7860"
+    volumes:
+      - calm-models:/app/checkpoints
+    environment:
+      - CUDA_VISIBLE_DEVICES=""
+    restart: unless-stopped
+
+volumes:
+  calm-models:
